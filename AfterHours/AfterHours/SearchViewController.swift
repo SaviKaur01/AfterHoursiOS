@@ -50,6 +50,11 @@ class SearchViewController: UIViewController,
         super.viewDidLoad()
 
         tbLocEntered.delegate = self
+        
+        tbLocEntered.attributedPlaceholder = NSAttributedString(
+            string: "Search a venue...",
+            attributes: [.foregroundColor: UIColor.lightGray]
+        )
 
         suggestionsTable.delegate = self
         suggestionsTable.dataSource = self
