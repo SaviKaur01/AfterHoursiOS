@@ -186,7 +186,7 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ZAz-ux-V4D" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
                 <exit id="mTg-bT-Suv" userLabel="Exit" sceneMemberID="exit"/>
             </objects>
-            <point key="canvasLocation" x="-146.28099173553719" y="-517.2661870503598"/>
+            <point key="canvasLocation" x="-445" y="915"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
@@ -239,8 +239,11 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain">
-                                    <backgroundConfiguration key="background" image="ExploreButton"/>
+                                    <backgroundConfiguration key="background" image="SavedButton"/>
                                 </buttonConfiguration>
+                                <connections>
+                                    <segue destination="xD9-Xq-Fn6" kind="presentation" modalPresentationStyle="fullScreen" id="fYx-at-vCB"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Toronto" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zTr-Zi-tdJ">
                                 <rect key="frame" x="1070" y="40" width="91" height="39"/>
@@ -258,6 +261,79 @@
             </objects>
             <point key="canvasLocation" x="-138.34710743801654" y="136.69064748201438"/>
         </scene>
+        <!--View Controller-->
+        <scene sceneID="qZW-ov-clR">
+            <objects>
+                <viewController id="k4y-KA-IOA" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="lbg-DC-w1n">
+                        <rect key="frame" x="0.0" y="0.0" width="1210" height="834"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <viewLayoutGuide key="safeArea" id="C7P-gQ-D9A"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="GQF-zg-8fm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1044" y="1218"/>
+        </scene>
+        <!--Root View Controller-->
+        <scene sceneID="1cl-55-C9K">
+            <objects>
+                <tableViewController clearsSelectionOnViewWillAppear="NO" id="OwD-yf-OaJ" sceneMemberID="viewController">
+                    <tableView key="view" clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" id="V6k-4M-PF4">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="809"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <prototypes>
+                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" id="Cyd-3G-Afa">
+                                <rect key="frame" x="0.0" y="50" width="320" height="51"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Cyd-3G-Afa" id="KvG-zw-szA">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="51"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="OwD-yf-OaJ" id="udp-sC-Wdx"/>
+                            <outlet property="delegate" destination="OwD-yf-OaJ" id="rn2-2p-Gvv"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="Root View Controller" id="Htm-6H-imE"/>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="OzF-H8-7a8" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1744" y="611"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="FPu-vH-ZhK">
+            <objects>
+                <navigationController id="9bS-eV-aVW" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="BKg-qL-GHb">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="OwD-yf-OaJ" kind="relationship" relationship="rootViewController" id="BIJ-zL-vIF"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Sv9-mL-knw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1044" y="611"/>
+        </scene>
+        <!--Split View Controller-->
+        <scene sceneID="FT3-gz-8yH">
+            <objects>
+                <splitViewController allowDoubleColumnStyle="YES" primaryBackgroundStyle="sidebar" id="xD9-Xq-Fn6" sceneMemberID="viewController">
+                    <connections>
+                        <segue destination="9bS-eV-aVW" kind="relationship" relationship="masterViewController" id="73P-OC-7P2"/>
+                        <segue destination="k4y-KA-IOA" kind="relationship" relationship="detailViewController" id="xo1-I5-Wj7"/>
+                    </connections>
+                </splitViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mFE-J5-epw" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="346" y="913"/>
+        </scene>
     </scenes>
     <resources>
         <image name="AllButton" width="2081" height="439"/>
@@ -268,6 +344,7 @@
         <image name="HomeBackground1" width="1752" height="733"/>
         <image name="LGBTQButton" width="2120" height="445"/>
         <image name="Logo1" width="1428" height="385"/>
+        <image name="SavedButton" width="2100" height="483"/>
         <image name="SearchButton" width="132" height="84"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
